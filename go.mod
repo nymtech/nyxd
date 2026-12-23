@@ -243,6 +243,10 @@ require (
 replace (
 	github.com/99designs/keyring => github.com/cosmos/keyring v1.2.0
 
+	// CometBFT v0.38.21 plus cometbft/cometbft#6083: stock v0.38.x keeps every event sent to a websocket
+	// subscriber in memory until that client disconnects. Drop once a v0.38.x release has the fix.
+	github.com/cometbft/cometbft => github.com/nymtech/cometbft v0.38.21-nym.1
+
 	// Pin iavl v1.2.8 (wasmd v0.61.16 ships v1.2.6): cosmos/iavl#1142 fixes a fast-node cache vs
 	// commit race that causes app-hash mismatches on query-serving nodes; #1063/#1067 keep pruning
 	// going past missing/dangling legacy roots. iavl 1.3.x does not build with cosmossdk.io/store v1.1.x.
